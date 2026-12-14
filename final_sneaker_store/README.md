@@ -1,17 +1,102 @@
-# final_sneaker_store
+# FINAL Project - Sneaker Store
 
-A new Flutter project.
+A complete Flutter e-commerce app that brings together LAB 5-13: a live cloud catalog, global cart and favourites with Provider, GoRouter navigation with deep links, offline persistence, encrypted session storage, and a custom icon and splash screen.
 
-## Getting Started
+## Run
 
-This project is a starting point for a Flutter application.
+```sh
+cd final_sneaker_store
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+In VS Code open the `final_sneaker_store` folder, choose a device in the status bar and press **F5**.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Deep link test (with the app running from `flutter run`):
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+# iOS Simulator
+xcrun simctl openurl booted "narxoz://store/product/3"
+# Android emulator
+adb shell am start -a android.intent.action.VIEW -d "narxoz://store/product/3"
+```
+
+## Screens
+
+| Screen | Route | What it shows |
+| --- | --- | --- |
+| Shop | `/shop` | Search with debounce, category chips, responsive grid, pull-to-refresh, loading / error / empty states |
+| Product detail | `/product/:id` | Hero image, PageView carousel with dots, rating, description, add to cart with quantity, share deep link |
+| Favourites | `/favorites` | Saved sneakers, add to cart, remove from favourites |
+| Cart | `/cart` | Quantity steppers, swipe to delete with UNDO, total, Clear all, Checkout |
+| Profile | `/profile` | Sign in stored in secure storage, dark mode switch, counters |
+
+The four tabs live in a `StatefulShellRoute`, so every tab keeps its own navigation stack. The detail screen is pushed above the bottom bar.
+
+## Project structure
+
+```
+lib/
+  main.dart                 loads SharedPreferences, then runApp()
+  app.dart                  MultiProvider, MaterialApp.router, themes, deep link listener
+  models/                   Product, CartItem, LoadStatus, UserSession
+  providers/                ChangeNotifier stores: Theme, Products, Cart, Favorites, Auth
+  services/                 ProductApi (http), LocalStorage (jsonEncode), SecureStore, deep link parser
+  router/app_router.dart    GoRouter configuration
+  screens/                  Catalog, ProductDetail, Cart, Favorites, Profile, HomeShell
+  widgets/                  ProductCard, CartBadgeButton, FavoriteButton, state views, stepper
+test/                       32 unit and widget tests
+```
+
+## Rubric checklist
+
+| Requirement | Where |
+| --- | --- |
+| Folders models / providers / screens / widgets | `lib/` |
+| Null safety, const constructors | whole project, `flutter analyze` reports no issues |
+| 3+ screens with GoRouter | `lib/router/app_router.dart` |
+| No RenderFlex overflow | `test/app_flow_test.dart` "no RenderFlex overflow" (320x568, 430x932, 1366x1024, text x1.0 and x1.6) |
+| Hero, PageView carousel, Pull-to-Refresh | `widgets/product_card.dart`, `screens/product_detail_screen.dart`, `screens/catalog_screen.dart` |
+| Provider + ChangeNotifier store | `lib/providers/`, wired in `lib/app.dart` |
+| Multi-screen sync | Add on the detail screen -> badges in the AppBar and bottom bar update (`widgets/cart_badge_button.dart`, `screens/home_shell.dart`) |
+| `context.watch` in build, `context.read` in handlers | e.g. `widgets/favorite_button.dart`, `widgets/product_card.dart` |
+| Live HTTP to a cloud API | `services/product_api.dart` (GitHub-hosted JSON, 10 s timeout) |
+| `Product.fromJson` with `(json['price'] as num).toDouble()` | `models/product.dart` |
+| Loading -> Success -> Error + Retry | `providers/products_provider.dart`, `widgets/state_views.dart` |
+| Theme pre-loaded before `runApp()` | `main.dart`, `providers/theme_provider.dart` |
+| Cart and favourites cached with `jsonEncode` | `services/local_storage.dart` |
+| Kill & restart keeps state | `test/providers_test.dart`, `test/app_flow_test.dart` "cart and dark mode survive a restart" |
+| Bonus: flutter_secure_storage | `services/secure_store.dart`, Profile sign-in |
+| Bonus: deep link `narxoz://store/product/id` | `services/deep_links.dart`, `AndroidManifest.xml`, `ios/Runner/Info.plist` |
+| Bonus: search with debounce | `ProductsProvider.search()` (400 ms `Timer`) |
+| Bonus: app icon and splash | `assets/branding/`, `flutter_launcher_icons` and `flutter_native_splash` sections in `pubspec.yaml` |
+
+## Kill & restart check
+
+1. Add sneakers to the cart, tap a few hearts and switch to dark mode.
+2. Close the app from the app switcher (force quit).
+3. Open it again: dark mode is applied from the first frame, and the cart, quantities and favourites are restored, even without internet.
+
+## Error state check
+
+Turn on Airplane mode (on the iOS Simulator, turn off the Mac's network) and start the app or pull to refresh on an empty catalog. The error screen appears with **Retry**; restore the network and tap Retry.
+
+## Regenerate icon and splash
+
+```sh
+dart run flutter_launcher_icons
+dart run flutter_native_splash:create
+```
+
+## Verification
+
+```sh
+flutter analyze
+flutter test
+```
+
+## Notes
+
+- The catalog JSON has one photo per product, so the carousel shows three views of that photo (full view, close-up, detail).
+- There is no auth server: sign-in creates a local session token, which is kept only in the Keychain / KeyStore through `flutter_secure_storage`.
+- `app_links` registers only when the app is started by Flutter tooling in debug mode. Deep links from outside the app work with `flutter run`, or in profile / release builds.
