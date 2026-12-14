@@ -11,6 +11,7 @@
 | LAB 11 | [lab11_offline_vault](lab11_offline_vault) | SharedPreferences theme pre-load, username persistence, JSON-serialized notes with add/toggle/delete and cold restart survival |
 | LAB 12 | [lab12_bloc_shop](lab12_bloc_shop) | AuthCubit with Equatable states, BlocConsumer login (SnackBar/navigation vs spinner), event-driven CartBloc with live badge and Cart screen |
 | LAB 13 | [lab13_photo_diary](lab13_photo_diary) | Geotagged photo diary: camera/gallery with image_picker (compressed), GPS with geolocator, runtime permissions and offline diary feed |
+| FINAL | [final_sneaker_store](final_sneaker_store) | Sneaker store combining LAB 5-13: live HTTP catalog with Loading/Error/Retry, Provider cart and favourites with live badges, GoRouter tabs, Hero + PageView detail, offline persistence, secure sign-in, narxoz:// deep links, debounced search, custom icon and splash |
 
 Each folder is a separate Flutter project with its own README. Open the assignment folder in VS Code, run `flutter pub get`, select a device and press F5.
 
