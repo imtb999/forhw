@@ -95,3 +95,30 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/branding/app_icon.png
+  remove_alpha_ios: true
+  adaptive_icon_background: "#E53935"
+  adaptive_icon_foreground: assets/branding/app_icon_foreground.png
+  web:
+    generate: true
+    image_path: assets/branding/app_icon.png
+    background_color: "#E53935"
+    theme_color: "#E53935"
+
+# dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#E53935"
+  image: assets/branding/splash_logo.png
+  color_dark: "#7F1D1D"
+  android_12:
+    color: "#E53935"
+    image: assets/branding/app_icon_foreground.png
+    icon_background_color: "#E53935"
+    color_dark: "#7F1D1D"
+    icon_background_color_dark: "#7F1D1D"
+  web: true
