@@ -1,5 +1,5 @@
 name: final_sneaker_store
-description: "A new Flutter project."
+description: "FINAL project: sneaker store with Provider, GoRouter, HTTP, offline cache and deep links."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

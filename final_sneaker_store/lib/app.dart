@@ -21,6 +21,7 @@ class SneakerStoreApp extends StatelessWidget {
   const SneakerStoreApp({
     super.key,
     required this.storage,
+    required this.themeProvider,
     required this.api,
     required this.secureStore,
     required this.deepLinks,
@@ -28,6 +29,7 @@ class SneakerStoreApp extends StatelessWidget {
   });
 
   final LocalStorage storage;
+  final ThemeProvider themeProvider;
   final ProductApi api;
   final SecureStore secureStore;
   final Stream<Uri> deepLinks;
@@ -36,7 +38,8 @@ class SneakerStoreApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiProvider(
     providers: [
-      ChangeNotifierProvider(create: (_) => ThemeProvider(storage)),
+      // Created in main() before runApp(), so the saved mode is already known.
+      ChangeNotifierProvider.value(value: themeProvider),
       ChangeNotifierProvider(
         create: (_) =>
             ProductsProvider(api, searchDebounce: searchDebounce)..load(),

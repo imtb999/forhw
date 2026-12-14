@@ -45,7 +45,7 @@ lib/
   router/app_router.dart    GoRouter configuration
   screens/                  Catalog, ProductDetail, Cart, Favorites, Profile, HomeShell
   widgets/                  ProductCard, CartBadgeButton, FavoriteButton, state views, stepper
-test/                       32 unit and widget tests
+test/                       34 unit and widget tests
 ```
 
 ## Rubric checklist
@@ -62,7 +62,7 @@ test/                       32 unit and widget tests
 | `context.watch` in build, `context.read` in handlers | e.g. `widgets/favorite_button.dart`, `widgets/product_card.dart` |
 | Live HTTP to a cloud API | `services/product_api.dart` (GitHub-hosted JSON, 10 s timeout) |
 | `Product.fromJson` with `(json['price'] as num).toDouble()` | `models/product.dart` |
-| Loading -> Success -> Error + Retry | `providers/products_provider.dart`, `widgets/state_views.dart` |
+| Loading -> Success -> Error + Retry | `providers/products_provider.dart`, `widgets/state_views.dart`; a failed pull-to-refresh keeps the list and shows a SnackBar with Retry |
 | Theme pre-loaded before `runApp()` | `main.dart`, `providers/theme_provider.dart` |
 | Cart and favourites cached with `jsonEncode` | `services/local_storage.dart` |
 | Kill & restart keeps state | `test/providers_test.dart`, `test/app_flow_test.dart` "cart and dark mode survive a restart" |
