@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../models/load_status.dart';
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
+import '../providers/favorites_provider.dart';
 import '../providers/products_provider.dart';
 import '../widgets/cart_badge_button.dart';
 import '../widgets/favorite_button.dart';
@@ -28,7 +29,15 @@ class ProductDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final catalog = context.watch<ProductsProvider>();
-    final product = productId == null ? null : catalog.byId(productId!);
+    // Offline after a restart the catalog may be empty, but products in the
+    // cart or favourites are saved on disk and can still be shown.
+    final product = productId == null
+        ? null
+        : catalog.byId(productId!) ??
+              _savedProduct(
+                context.watch<CartProvider>().items.map((i) => i.product),
+              ) ??
+              _savedProduct(context.watch<FavoritesProvider>().items);
 
     if (product != null) return _ProductDetailView(product: product);
 
@@ -49,6 +58,13 @@ class ProductDetailScreen extends StatelessWidget {
         ),
       },
     );
+  }
+
+  Product? _savedProduct(Iterable<Product> products) {
+    for (final product in products) {
+      if (product.id == productId) return product;
+    }
+    return null;
   }
 }
 

@@ -14,8 +14,23 @@ GoRouter createRouter({String initialLocation = '/shop'}) => GoRouter(
   navigatorKey: _rootKey,
   initialLocation: initialLocation,
   routes: [
-    StatefulShellRoute.indexedStack(
+    StatefulShellRoute(
       builder: (_, _, shell) => HomeShell(navigationShell: shell),
+      // Like StatefulShellRoute.indexedStack, but hidden tabs also get
+      // HeroMode(enabled: false): a Hero must fly only from the visible tab.
+      navigatorContainerBuilder: (_, shell, children) => IndexedStack(
+        index: shell.currentIndex,
+        children: [
+          for (var i = 0; i < children.length; i++)
+            HeroMode(
+              enabled: i == shell.currentIndex,
+              child: TickerMode(
+                enabled: i == shell.currentIndex,
+                child: children[i],
+              ),
+            ),
+        ],
+      ),
       branches: [
         StatefulShellBranch(
           routes: [

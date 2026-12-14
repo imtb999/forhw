@@ -131,6 +131,46 @@ void main() {
     expect(find.widgetWithText(FilledButton, 'Sign in'), findsOneWidget);
   });
 
+  testWidgets('failed pull-to-refresh keeps the list and offers Retry', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      buildApp(
+        storage: await freshStorage(),
+        api: scriptedApi([true, false, true]),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.fling(find.byType(GridView), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Could not refresh'), findsOneWidget);
+    expect(find.text('Nike Air Everyday'), findsOneWidget);
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('offline after restart: cart item still opens its detail', (
+    tester,
+  ) async {
+    final storage = await freshStorage();
+    await tester.pumpWidget(buildApp(storage: storage));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Add to cart').first);
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      buildApp(storage: storage, api: scriptedApi([false])),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Something went wrong'), findsOneWidget);
+    await tester.tap(find.text('Cart'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nike Air Everyday'));
+    await tester.pumpAndSettle();
+    expect(find.text('Everyday sneaker.'), findsOneWidget);
+  });
+
   group('no RenderFlex overflow', () {
     const sizes = {
       'small phone': Size(320, 568),

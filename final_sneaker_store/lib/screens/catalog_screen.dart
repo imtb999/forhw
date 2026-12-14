@@ -113,7 +113,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
       case LoadStatus.success:
         final products = catalog.visible;
         return RefreshIndicator(
-          onRefresh: () => context.read<ProductsProvider>().refresh(),
+          onRefresh: _refresh,
           child: products.isEmpty
               ? const EmptyView(
                   icon: Icons.search_off,
@@ -137,6 +137,20 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 ),
         );
     }
+  }
+
+  /// Pull-to-refresh keeps the old list on failure and explains why.
+  Future<void> _refresh() async {
+    final error = await context.read<ProductsProvider>().refresh();
+    if (error == null || !mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Could not refresh: $error'),
+          action: SnackBarAction(label: 'Retry', onPressed: _refresh),
+        ),
+      );
   }
 
   /// The text part of a tile grows with the system font size.

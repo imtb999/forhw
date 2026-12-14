@@ -63,7 +63,8 @@ class ProductsProvider extends ChangeNotifier {
 
   /// [showSpinner] is false for pull-to-refresh: the old list stays visible
   /// while RefreshIndicator shows its own spinner.
-  Future<void> load({bool showSpinner = true}) async {
+  /// Returns the error message, or null when the request succeeded.
+  Future<String?> load({bool showSpinner = true}) async {
     final requestId = ++_requestId;
     if (showSpinner || _products.isEmpty) {
       _status = LoadStatus.loading;
@@ -72,21 +73,22 @@ class ProductsProvider extends ChangeNotifier {
     }
     try {
       final products = await _api.fetchProducts();
-      if (requestId != _requestId) return;
+      if (requestId != _requestId) return null;
       _products = products;
       _status = LoadStatus.success;
       _error = null;
       if (!categories.contains(_category)) _category = allCategories;
     } on ProductApiException catch (e) {
-      if (requestId != _requestId) return;
+      if (requestId != _requestId) return null;
       _error = e.message;
       // A failed refresh keeps showing the already loaded catalog.
       if (_products.isEmpty) _status = LoadStatus.error;
     }
     _notify();
+    return _status == LoadStatus.success && _error == null ? null : _error;
   }
 
-  Future<void> refresh() => load(showSpinner: false);
+  Future<String?> refresh() => load(showSpinner: false);
 
   /// Called on every keystroke; the list is filtered only after the user
   /// stops typing for [searchDebounce].

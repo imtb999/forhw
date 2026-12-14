@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:final_sneaker_store/app.dart';
+import 'package:final_sneaker_store/providers/theme_provider.dart';
 import 'package:final_sneaker_store/services/local_storage.dart';
 import 'package:final_sneaker_store/services/product_api.dart';
 import 'package:final_sneaker_store/services/secure_store.dart';
@@ -68,6 +69,7 @@ SneakerStoreApp buildApp({
   FlutterSecureStorage.setMockInitialValues({});
   return SneakerStoreApp(
     storage: storage,
+    themeProvider: ThemeProvider(storage),
     api: api ?? scriptedApi([true]),
     secureStore: SecureStore(),
     deepLinks: deepLinks ?? const Stream.empty(),
