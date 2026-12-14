@@ -30,7 +30,11 @@ class ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _CenteredScroll(
     children: [
-      Icon(Icons.wifi_off_rounded, size: 64, color: Theme.of(context).colorScheme.error),
+      Icon(
+        Icons.wifi_off_rounded,
+        size: 64,
+        color: Theme.of(context).colorScheme.error,
+      ),
       const SizedBox(height: 16),
       Text(
         'Something went wrong',

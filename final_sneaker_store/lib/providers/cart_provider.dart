@@ -23,7 +23,8 @@ class CartProvider extends ChangeNotifier {
   /// Total number of pairs (shown on the badge).
   int get count => _items.values.fold(0, (sum, item) => sum + item.quantity);
 
-  double get total => _items.values.fold(0.0, (sum, item) => sum + item.subtotal);
+  double get total =>
+      _items.values.fold(0.0, (sum, item) => sum + item.subtotal);
 
   bool contains(Product product) => _items.containsKey(product.id);
   int quantityOf(Product product) => _items[product.id]?.quantity ?? 0;

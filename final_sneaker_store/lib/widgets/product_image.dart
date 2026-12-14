@@ -4,7 +4,11 @@ import '../models/product.dart';
 
 /// Network photo with a spinner while loading and an icon if it fails.
 class ProductImage extends StatelessWidget {
-  const ProductImage({super.key, required this.product, this.fit = BoxFit.contain});
+  const ProductImage({
+    super.key,
+    required this.product,
+    this.fit = BoxFit.contain,
+  });
 
   final Product product;
   final BoxFit fit;
@@ -12,7 +16,9 @@ class ProductImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (product.imageUrl.isEmpty) {
-      return const Center(child: Icon(Icons.image_not_supported_outlined, size: 40));
+      return const Center(
+        child: Icon(Icons.image_not_supported_outlined, size: 40),
+      );
     }
     return Image.network(
       product.imageUrl,

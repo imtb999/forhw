@@ -41,15 +41,17 @@ class ProductsProvider extends ChangeNotifier {
   /// Products after the search text and category chip are applied.
   List<Product> get visible {
     final needle = _query.trim().toLowerCase();
-    return _products.where((product) {
-      final matchesCategory =
-          _category == allCategories || product.category == _category;
-      final matchesQuery =
-          needle.isEmpty ||
-          product.title.toLowerCase().contains(needle) ||
-          product.category.toLowerCase().contains(needle);
-      return matchesCategory && matchesQuery;
-    }).toList(growable: false);
+    return _products
+        .where((product) {
+          final matchesCategory =
+              _category == allCategories || product.category == _category;
+          final matchesQuery =
+              needle.isEmpty ||
+              product.title.toLowerCase().contains(needle) ||
+              product.category.toLowerCase().contains(needle);
+          return matchesCategory && matchesQuery;
+        })
+        .toList(growable: false);
   }
 
   Product? byId(int id) {
