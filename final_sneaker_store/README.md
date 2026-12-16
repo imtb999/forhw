@@ -2,6 +2,18 @@
 
 A complete Flutter e-commerce app that brings together LAB 5-13: a live cloud catalog, global cart and favourites with Provider, GoRouter navigation with deep links, offline persistence, encrypted session storage, and a custom icon and splash screen.
 
+## Screenshots
+
+| Shop | Favourites | Cart | Profile |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/shop.png" width="200" alt="Shop"> | <img src="docs/screenshots/favourites.png" width="200" alt="Favourites"> | <img src="docs/screenshots/cart.png" width="200" alt="Cart"> | <img src="docs/screenshots/profile.png" width="200" alt="Profile"> |
+
+Dark mode on a real iPhone 17 (the product screen was opened by the deep link):
+
+| Shop | Product detail |
+| --- | --- |
+| <img src="docs/screenshots/shop_dark.png" width="200" alt="Shop, dark mode"> | <img src="docs/screenshots/product_dark.png" width="200" alt="Product detail, dark mode"> |
+
 ## Run
 
 ```sh
@@ -32,6 +44,20 @@ adb shell am start -a android.intent.action.VIEW -d "narxoz://store/product/3"
 | Profile | `/profile` | Sign in stored in secure storage, dark mode switch, counters |
 
 The four tabs live in a `StatefulShellRoute`, so every tab keeps its own navigation stack. The detail screen is pushed above the bottom bar.
+
+## Dependencies
+
+| Package | Version | Used for |
+| --- | --- | --- |
+| provider | ^6.1.6 | Global state (`ChangeNotifier`, `context.watch` / `context.read`) |
+| go_router | ^18.2.0 | Navigation, tabs, `/product/:id` route |
+| http | ^1.7.0 | Loading the catalog over HTTPS |
+| shared_preferences | ^2.5.6 | Theme, cart and favourites on disk |
+| flutter_secure_storage | ^11.2.0 | Session token in Keychain / KeyStore |
+| app_links | ^7.2.2 | Receiving `narxoz://` deep links |
+| cupertino_icons | ^1.0.8 | iOS icon font |
+| flutter_lints, flutter_test, fake_async | dev | Static analysis and tests |
+| flutter_launcher_icons, flutter_native_splash | dev | App icon and splash screen |
 
 ## Project structure
 
