@@ -5,9 +5,12 @@ import '../models/product.dart';
 import '../providers/favorites_provider.dart';
 
 class FavoriteButton extends StatelessWidget {
-  const FavoriteButton({super.key, required this.product});
+  const FavoriteButton({super.key, required this.product, this.idleColor});
 
   final Product product;
+
+  /// Outline colour when not saved; null uses the theme's icon colour.
+  final Color? idleColor;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +21,7 @@ class FavoriteButton extends StatelessWidget {
       onPressed: () => context.read<FavoritesProvider>().toggle(product),
       icon: Icon(
         isFavorite ? Icons.favorite : Icons.favorite_border,
-        color: isFavorite ? Colors.redAccent : null,
+        color: isFavorite ? Colors.redAccent : idleColor,
       ),
     );
   }

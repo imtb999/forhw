@@ -46,7 +46,11 @@ class ProductCard extends StatelessWidget {
                     right: 0,
                     child: Material(
                       type: MaterialType.transparency,
-                      child: FavoriteButton(product: product),
+                      // The photo is always on white, also in dark mode.
+                      child: FavoriteButton(
+                        product: product,
+                        idleColor: Colors.black54,
+                      ),
                     ),
                   ),
                 ],
